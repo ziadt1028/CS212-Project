@@ -151,6 +151,5 @@ int main() {
     deleteProduct("sweets", "chocalate");
     display(root);
 
-    freeAll(root);
     return 0;
 }
