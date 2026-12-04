@@ -1,5 +1,7 @@
 #include <iostream>
+#include <string>
 using namespace std;
+
 struct ProductNode {
     string name;
     float price;
@@ -9,12 +11,13 @@ struct ProductNode {
 
 struct CategoryNode {
     string category;
-    ProductNode* products; 
+    ProductNode* products;
     CategoryNode* left;
     CategoryNode* right;
 };
 
 CategoryNode* root = NULL;
+
 CategoryNode* insertCategory(CategoryNode* r, string name) {
     if (r == NULL) {
         CategoryNode* newNode = new CategoryNode;
@@ -30,14 +33,13 @@ CategoryNode* insertCategory(CategoryNode* r, string name) {
         r->right = insertCategory(r->right, name);
     return r;
 }
+
 CategoryNode* findCategory(CategoryNode* r, string name) {
     if (r == NULL) return NULL;
     if (r->category == name) return r;
     if (name < r->category) return findCategory(r->left, name);
     return findCategory(r->right, name);
 }
-
-
 
 ProductNode* addProductToList(ProductNode* head, string n, float p, int q) {
     ProductNode* newNode = new ProductNode;
@@ -64,13 +66,14 @@ void addProduct(string cat, string name, float price, int qty) {
     }
     c->products = addProductToList(c->products, name, price, qty);
 }
+
 void display(CategoryNode* r) {
     if (r == NULL) return;
     display(r->left);
     cout << "category: " << r->category << endl;
     ProductNode* p = r->products;
     while (p != NULL) {
-        cout << "  - " << p->name << "| price: " << p->price
+        cout << "  - " << p->name << " | price: " << p->price
              << " | amount: " << p->quantity << endl;
         p = p->next;
     }
@@ -81,13 +84,14 @@ void display(CategoryNode* r) {
 void searchProduct(string cat, string name) {
     CategoryNode* c = findCategory(root, cat);
     if (c == NULL) {
-        cout << " not found" << endl;
+        cout << "not found" << endl;
         return;
     }
+
     ProductNode* p = c->products;
     while (p != NULL) {
         if (p->name == name) {
-            cout << "founded :" << p->name << "| price: " << p->price
+            cout << "founded:" << p->name << "| price: " << p->price
                  << " | amount: " << p->quantity << endl;
             return;
         }
@@ -98,7 +102,7 @@ void searchProduct(string cat, string name) {
 void deleteProduct(string cat, string name) {
     CategoryNode* c = findCategory(root, cat);
     if (c == NULL) {
-        cout << "not founded" << endl;
+        cout << "category not found" << endl;
         return;
     }
     ProductNode* cur = c->products;
@@ -110,7 +114,7 @@ void deleteProduct(string cat, string name) {
     }
 
     if (cur == NULL) {
-        cout << "اproduct not found" << endl;
+        cout << "product not found" << endl;
         return;
     }
 
@@ -120,7 +124,7 @@ void deleteProduct(string cat, string name) {
         prev->next = cur->next;
     }
     delete cur;
-    cout << "the deleted done" << endl;
+    cout << "deleted done" << endl;
 }
 
 void freeAll(CategoryNode* r) {
@@ -142,14 +146,18 @@ int main() {
     addProduct("salts", "ships", 10, 50);
     addProduct("salts", "pie", 12, 20);
     addProduct("baked", "fino", 3, 80);
-    
-    cout << "<<<<<searching>>>>>>" << endl;
+
+    cout << "<<<<<searching>>>>>" << endl;
     searchProduct("sweets", "Donut");
-    searchProduct("sweets", "chocalate cake"); 
-    
+    searchProduct("sweets", "chocalate cake");
+
     cout << "<<<<<deleting>>>>>" << endl;
     deleteProduct("sweets", "chocalate");
+    deleteProduct("sweets", "chocalate cake");
+
+    cout << "<<<<<displaying>>>>>" << endl;
     display(root);
 
+    freeAll(root);
     return 0;
 }
