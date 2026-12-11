@@ -1,1 +1,79 @@
+#include<iostream>
+#include<string>
+#include<sstream>
+using namespace std;
 
+int readInt(string message) {
+    int value;
+    string line;
+    while (true) {
+        cout << message;
+        getline(cin, line);
+        stringstream ss(line);
+        if (ss >> value) {
+            ss >> ws;
+            if (ss.eof())
+                return value;
+        }
+        cout << "Invalid input! Enter a valid number.\n";
+    }
+}
+string readText(string message) {
+    string value;
+    do {
+        cout << message;
+        getline(cin, value);
+        if (value.empty())
+            cout << "Input cannot be empty!\n";
+
+    } while (value.empty());
+    return value;
+}
+struct Order {
+    int orderID;
+    string customerName;
+    int recipeID;
+    int quantity;
+    string status;
+};
+
+struct BSTNode {
+    Order data;
+    BSTNode* left;
+    BSTNode* right;
+};
+
+BSTNode* root = NULL;
+
+BSTNode* insertOrder(BSTNode* node, Order order) {
+    if (node == NULL) {
+        BSTNode* newNode = new BSTNode;
+        newNode->data = order;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+
+    if (order.orderID < node->data.orderID)
+        node->left = insertOrder(node->left, order);
+    else if (order.orderID > node->data.orderID)
+        node->right = insertOrder(node->right, order);
+
+    return node;
+}
+
+BSTNode* searchOrder(BSTNode* node, int id) {
+    if (node == NULL || node->data.orderID == id)
+        return node;
+
+    if (id < node->data.orderID)
+        return searchOrder(node->left, id);
+
+    return searchOrder(node->right, id);
+}
+
+int main(){
+
+
+  return 0;
+}
